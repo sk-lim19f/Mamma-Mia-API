@@ -1,0 +1,42 @@
+plugins {
+    id 'org.springframework.boot'
+    id 'io.spring.dependency-management'
+    id 'java'
+    id 'java-test-fixtures'
+}
+
+group = 'org.mammamia'
+version = '1.0-SNAPSHOT'
+
+bootJar {
+    enabled = true
+}
+jar {
+    enabled = false
+}
+
+dependencies {
+    implementation project(':common')
+    implementation project(':auth')
+    implementation project(':member')
+    implementation project(':store')
+
+    testImplementation project(':common')
+    testFixturesImplementation project(":common")
+    testImplementation project(':auth')
+    testFixturesImplementation project(":auth")
+
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-validation"
+    implementation "org.springframework.cloud:spring-cloud-starter-openfeign:4.3.0"
+
+    runtimeOnly "org.postgresql:postgresql"
+    testImplementation 'com.h2database:h2'
+    testRuntimeOnly "com.h2database:h2"
+
+    testFixturesImplementation "org.springframework.boot:spring-boot-starter-test"
+    testFixturesImplementation "org.springframework.boot:spring-boot-starter-web"
+    testFixturesImplementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    testFixturesImplementation "org.springframework.cloud:spring-cloud-starter-openfeign:4.3.0"
+}

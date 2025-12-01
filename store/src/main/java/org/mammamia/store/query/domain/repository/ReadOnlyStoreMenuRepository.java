@@ -1,0 +1,11 @@
+package org.mammamia.store.query.domain.repository;
+
+import org.mammamia.store.query.domain.entity.ReadOnlyStoreMenu;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ReadOnlyStoreMenuRepository extends JpaRepository<ReadOnlyStoreMenu, Long> {
+
+    List<ReadOnlyStoreMenu> findByReadOnlyStoreId(Long storeId);
+}
